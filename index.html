@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 PROTOTYPE AI BUILDER V5.00 - GHOST EDITION</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0f1e 0%, #1a1f2f 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(20, 30, 50, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(0, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            animation: scan 10s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .title {
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 1.2em;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .version {
+            text-align: center;
+            color: #00ffff;
+            font-size: 0.9em;
+            margin-top: 10px;
+            opacity: 0.7;
+        }
+        
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        /* Cards */
+        .card {
+            background: rgba(30, 40, 60, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 255, 255, 0.2);
+        }
+        
+        .card-title {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #00ffff;
+            border-bottom: 1px solid #334;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-title i {
+            font-size: 1.2em;
+        }
+        
+        /* Form Elements */
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aaa;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(10, 20, 30, 0.8);
+            border: 1px solid #334;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #0066ff, #00ffff);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(45deg, #ff0066, #ff00ff);
+        }
+        
+        .btn-success {
+            background: linear-gradient(45deg, #00ff99, #00ffff);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(45deg, #ff9900, #ff0066);
+        }
+        
+        /* Key List */
+        .key-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .key-item {
+            background: rgba(20, 30, 50, 0.8);
+            border: 1px solid #334;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .key-item:hover {
+            border-color: #00ffff;
+            transform: translateX(5px);
+        }
+        
+        .key-info {
+            flex: 1;
+        }
+        
+        .key-name {
+            font-weight: bold;
+            color: #00ffff;
+        }
+        
+        .key-type {
+            font-size: 0.8em;
+            color: #888;
+            margin-top: 5px;
+        }
+        
+        .key-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .key-actions button {
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: color 0.3s;
+        }
+        
+        .key-actions button:hover {
+            color: #00ffff;
+        }
+        
+        /* Console */
+        .console {
+            background: #0a0f1e;
+            border-radius: 15px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #334;
+            margin-top: 30px;
+        }
+        
+        .console-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #00ffff;
+            border-bottom: 1px solid #334;
+            padding-bottom: 10px;
+        }
+        
+        .console-content {
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+            color: #0f0;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        .console-line {
+            margin-bottom: 5px;
+            word-break: break-all;
+        }
+        
+        .console-line::before {
+            content: '>';
+            color: #00ffff;
+            margin-right: 10px;
+        }
+        
+        .console-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .console-input input {
+            flex: 1;
+            background: #1a1f2f;
+            border: 1px solid #334;
+        }
+        
+        /* Status Indicators */
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .status-item {
+            background: rgba(30, 40, 60, 0.6);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        
+        .status-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #00ffff;
+            margin: 10px 0;
+        }
+        
+        .status-label {
+            color: #888;
+            font-size: 0.9em;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .badge-active {
+            background: rgba(0, 255, 0, 0.2);
+            color: #0f0;
+            border: 1px solid #0f0;
+        }
+        
+        .badge-inactive {
+            background: rgba(255, 0, 0, 0.2);
+            color: #f00;
+            border: 1px solid #f00;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #334;
+            padding-bottom: 10px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 10px 10px 0 0;
+            transition: all 0.3s;
+            color: #888;
+        }
+        
+        .tab:hover {
+            color: #00ffff;
+        }
+        
+        .tab.active {
+            background: rgba(0, 255, 255, 0.1);
+            color: #00ffff;
+            border-bottom: 2px solid #00ffff;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #1a1f2f;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid #00ffff;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+        }
+        
+        .modal-title {
+            font-size: 1.5em;
+            color: #00ffff;
+            margin-bottom: 20px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .glow {
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .title {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="title">🤖 PROTOTYPE AI BUILDER</div>
+            <div class="subtitle">CREATE YOUR OWN AI WITH GHOST SECURITY</div>
+            <div class="version">VERSION 5.00 - GHOST EDITION | FOR: VINZZ SALVADOR</div>
+        </div>
+        
+        <!-- Status Indicators -->
+        <div class="status-grid">
+            <div class="status-item">
+                <div>🔒 SECURITY</div>
+                <div class="status-value" id="securityStatus">GHOST</div>
+                <div class="status-label">Mode: Active</div>
+            </div>
+            <div class="status-item">
+                <div>👥 USERS</div>
+                <div class="status-value" id="userCount">0</div>
+                <div class="status-label">Active Sessions</div>
+            </div>
+            <div class="status-item">
+                <div>🔑 KEYS</div>
+                <div class="status-value" id="keyCount">0</div>
+                <div class="status-label">Generated</div>
+            </div>
+            <div class="status-item">
+                <div>🎮 RPG</div>
+                <div class="status-value" id="rpgLevel">1</div>
+                <div class="status-label">Dev Level</div>
+            </div>
+        </div>
+        
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Left Column: AI Builder -->
+            <div class="card">
+                <div class="card-title">
+                    <i>⚡</i> AI CUSTOM BUILDER
+                </div>
+                
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('basic')">BASIC</div>
+                    <div class="tab" onclick="switchTab('advanced')">ADVANCED</div>
+                    <div class="tab" onclick="switchTab('ghost')">GHOST</div>
+                </div>
+                
+                <!-- Basic Tab -->
+                <div id="tab-basic" class="tab-content">
+                    <div class="input-group">
+                        <label>🤖 AI Name</label>
+                        <input type="text" id="aiName" placeholder="My AI" value="Prototype AI">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>🧠 Personality</label>
+                        <select id="aiPersonality">
+                            <option value="friendly">Friendly Assistant</option>
+                            <option value="professional">Professional</option>
+                            <option value="sarcastic">Sarcastic</option>
+                            <option value="anime">Anime Style</option>
+                            <option value="custom">Custom...</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>📝 System Prompt</label>
+                        <textarea id="systemPrompt" placeholder="Enter system prompt...">You are a helpful AI assistant created by Vinzz Salvador.</textarea>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>🔑 Master Key</label>
+                        <input type="text" id="masterKey" value="Vinzz_Master_2026" placeholder="Enter master key">
+                    </div>
+                </div>
+                
+                <!-- Advanced Tab -->
+                <div id="tab-advanced" class="tab-content" style="display: none;">
+                    <div class="input-group">
+                        <label>🎚️ Temperature</label>
+                        <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+                        <span id="tempValue">0.7</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>📏 Max Tokens</label>
+                        <input type="number" id="maxTokens" value="2048" min="100" max="8192">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>🔄 Context Length</label>
+                        <input type="number" id="contextLength" value="4096" min="512" max="32768">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>🔧 Features</label>
+                        <select multiple id="features" size="5">
+                            <option value="code" selected>Code Generation</option>
+                            <option value="analyze" selected>Analysis</option>
+                            <option value="jailbreak">Jailbreak Support</option>
+                            <option value="rpg">RPG Mode</option>
+                            <option value="ghost">Ghost Security</option>
+                        </select>
+                        <small style="color:#888; margin-top:5px; display:block;">Hold Ctrl to select multiple</small>
+                    </div>
+                </div>
+                
+                <!-- Ghost Tab -->
+                <div id="tab-ghost" class="tab-content" style="display: none;">
+                    <div class="input-group">
+                        <label>👻 Ghost Mode</label>
+                        <select id="ghostMode">
+                            <option value="off">OFF</option>
+                            <option value="polymorphic">Polymorphic</option>
+                            <option value="invisible">Invisible Injection</option>
+                            <option value="quantum">Quantum Cloaking</option>
+                            <option value="temporal">Temporal Cloaking</option>
+                            <option value="neural">Neural Camouflage</option>
+                            <option value="all" selected>ALL LAYERS</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>🎭 Camouflage Level</label>
+                        <input type="range" id="camouflage" min="1" max="10" value="10">
+                        <span id="camValue">10 (Maximum)</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>🧬 Polymorphic Templates</label>
+                        <input type="number" id="templates" value="100" min="10" max="1000">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>⏱️ Temporal Delay (seconds)</label>
+                        <input type="number" id="temporalDelay" value="5" min="1" max="60">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>🔐 Zero Footprint Logging</label>
+                        <select id="zeroLog">
+                            <option value="yes" selected>YES - No traces</option>
+                            <option value="no">NO - Normal logging</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn btn-success" onclick="buildAI()" style="width:100%; margin-top:20px;">
+                    🚀 BUILD AI NOW
+                </button>
+            </div>
+            
+            <!-- Right Column: Key Management -->
+            <div class="card">
+                <div class="card-title">
+                    <i>🔑</i> KEY MANAGEMENT SYSTEM
+                </div>
+                
+                <div class="input-group">
+                    <label>Generate New Key</label>
+                    <select id="keyType">
+                        <option value="guest">⚪ Guest Key (Free)</option>
+                        <option value="bronze">🟤 Bronze Key (10 coins)</option>
+                        <option value="silver">⚪ Silver Key (25 coins)</option>
+                        <option value="gold">🟡 Gold Key (50 coins)</option>
+                        <option value="platinum">🔵 Platinum Key (100 coins)</option>
+                        <option value="diamond">💎 Diamond Key (200 coins)</option>
+                        <option value="emerald">💚 Emerald Key (500 coins)</option>
+                        <option value="ruby">🔴 Ruby Key (750 coins)</option>
+                        <option value="sapphire">💙 Sapphire Key (1000 coins)</option>
+                        <option value="obsidian">⚫ Obsidian Key (1500 coins)</option>
+                        <option value=
